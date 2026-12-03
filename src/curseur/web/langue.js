@@ -65,7 +65,7 @@ const EN = {
   "Importer mes données": "Import my data", "Essayer avec une boutique de démo": "Try a demo store", "Boutique de démo chargée (données fictives).": "Demo store loaded (sample data).",
   // prix
   "Appliquer la sélection": "Apply selection", "Aucun changement conseillé pour l'instant : vos prix sont bien placés.": "No change recommended for now: your prices are well placed.",
-  "Aucun produit ne correspond.": "No product matches.", "Prix conseillés": "Recommended prices", "Canal": "Channel", "Canal de vente": "Sales channel",
+  "Aucun produit ne correspond.": "No product matches.", "Prix conseillés": "Recommended prices", "Canal": "Channel", "Canal de vente": "Sales channel", "Canal :": "Channel:",
   "Étiquettes électroniques : les prix peuvent changer à tout moment.": "Electronic labels: prices can change at any time.",
   "Rechercher un produit…": "Search for a product…", "Rechercher un produit": "Search for a product", "Seulement les changements conseillés": "Only recommended changes",
   "Tout sélectionner": "Select all", "Produit": "Product", "Prix actuel": "Current price", "Prix conseillé": "Recommended price", "Marge": "Margin", "Marché": "Market",
@@ -255,7 +255,7 @@ const REGLES = [
   [/^(.+) par an$/, (_, a) => `${n(a)} per year`],
   [/^(\d+) \(encore en apprentissage\)$/, (_, a) => `${a} (still learning)`],
   [/^Ventes et prix \((\d+) jours, tous canaux\)$/, (_, a) => `Sales and prices (${a} days, all channels)`],
-  [/^environ (.+) jours de ventes$/, (_, a) => `about ${n(a)} days of sales`],
+  [/^environ (.+) jours de ventes$/, (_, a) => `about ${n(a)} day${a === "1" ? "" : "s"} of sales`],
   [/^(.+) \((produit|catégorie|défaut|modèle appris)\) : une hausse de 10 ?% du prix fait baisser les ventes d'environ (\d+) ?%$/, (_, v, s, e) => `${n(v)} (${t(s)}): a 10% price increase lowers sales by about ${e}%`],
   [/^(.+) de ventes en moyenne, à (.+)$/, (_, a, b) => `${n(a)} sales on average, at ${n(b)}`],
   [/^(.+) \((\d+) j\)$/, (_, a, j) => `${n(a)} (${j} d)`],
@@ -299,7 +299,7 @@ const REGLES = [
   [/^(.+) a passé « (.+) » de (.+) à (.+) \((.+)\)\. Vérifiez votre positionnement\.$/, (_, c, p, a, b, v) => `${c} moved “${p}” from ${n(a)} to ${n(b)} (${n(v)}). Check your positioning.`],
   [/^« (.+) » : (.+) est à (.+), soit (.+) de moins que votre prix \((.+)\)\.$/, (_, p, c, a, e, b) => `“${p}”: ${c} is at ${n(a)}, i.e. ${n(e)} below your price (${n(b)}).`],
   [/^« (.+) » est vendu (.+) pour un coût de (.+) : marge sous le minimum de (.+)\.$/, (_, p, a, b, m) => `“${p}” sells at ${n(a)} for a cost of ${n(b)}: margin below the ${n(m)} minimum.`],
-  [/^« (.+) » : plus que (\d+) en stock, soit environ (\d+) jours de ventes\. Réapprovisionnez ou évitez toute promo\.$/, (_, p, s, j) => `“${p}”: only ${s} left in stock, about ${j} days of sales. Restock or avoid any promotion.`],
+  [/^« (.+) » : plus que (\d+) en stock, soit environ (\d+) jours de ventes\. Réapprovisionnez ou évitez toute promo\.$/, (_, p, s, j) => `“${p}”: only ${s} left in stock, about ${j} day${j === "1" ? "" : "s"} of sales. Restock or avoid any promotion.`],
   [/^« (.+) » se vend (.+) fois plus vite que d'habitude cette semaine\.$/, (_, p, v) => `“${p}” is selling ${n(v)} times faster than usual this week.`],
   [/^« (.+) » se vend (.+) de moins que d'habitude cette semaine\.$/, (_, p, v) => `“${p}” is selling ${n(v)} less than usual this week.`],
   // données

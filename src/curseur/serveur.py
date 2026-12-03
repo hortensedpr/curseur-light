@@ -570,7 +570,10 @@ def creer_serveur(app: Application, port: int = 8765, hote: str = "127.0.0.1",
                 return self._envoyer(200, TYPES[".html"], avec_langue(contenu)) if contenu else self._refus(404, "Magasin introuvable.")
             if chemin.startswith("/rapports/"):
                 contenu = app.rapport(chemin.split("/", 2)[2])
-                return self._envoyer(200, TYPES[".html"], avec_langue(contenu)) if contenu else self._refus(404, "Rapport introuvable.")
+                # le rapport porte ses styles en ligne (page autonome et imprimable) : on les autorise pour cette page
+                csp = ENTETES_SECURITE["Content-Security-Policy"].replace("style-src 'self'", "style-src 'self' 'unsafe-inline'")
+                return (self._envoyer(200, TYPES[".html"], avec_langue(contenu), {"Content-Security-Policy": csp}) if contenu
+                        else self._refus(404, "Rapport introuvable."))
             if chemin.startswith("/api/"):
                 requete = None
                 if methode == "POST":
