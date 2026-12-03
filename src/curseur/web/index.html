@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="curseur-jeton" content="__JETON__">
+<meta name="curseur-langue" content="__LANGUE__">
+<title>Curseur · pricing dynamique</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="barre">
+  <div class="marque"><span class="logo" aria-hidden="true">●</span> Curseur <span id="boutique" class="boutique"></span></div>
+  <nav aria-label="Navigation principale">
+    <a href="#accueil" data-page="accueil">Accueil</a>
+    <a href="#prix" data-page="prix"><span data-en="Prices">Prix</span> <span class="pastille" id="pastille-prix" hidden></span></a>
+    <a href="#promotions" data-page="promotions">Promotions</a>
+    <a href="#canaux" data-page="canaux">Canaux</a>
+    <a href="#alertes" data-page="alertes">Alertes <span class="pastille" id="pastille-alertes" hidden></span></a>
+    <a href="#rapports" data-page="rapports">Rapports</a>
+    <a href="#donnees" data-page="donnees">Données</a>
+    <a href="#reglages" data-page="reglages">Réglages</a>
+    <select id="choix-langue" class="choix-langue" aria-label="Langue / Language"><option value="fr">Français</option><option value="en">English</option></select>
+  </nav>
+  <button type="button" class="bouton discret" id="ouvrir-avis">Donner mon avis</button>
+</header>
+
+<main id="contenu" tabindex="-1"></main>
+
+<div id="notification" role="status" aria-live="polite" hidden></div>
+
+<dialog id="dialogue-avis" aria-labelledby="titre-avis">
+  <form method="dialog" id="formulaire-avis">
+    <h2 id="titre-avis">Votre avis compte</h2>
+    <p class="aide">Qu'avez-vous pensé de cet écran ? Votre réponse reste sur votre ordinateur, dans l'export des retours.</p>
+    <fieldset class="notes">
+      <legend>Facilité d'utilisation</legend>
+      <label><input type="radio" name="note" value="1"> 1</label>
+      <label><input type="radio" name="note" value="2"> 2</label>
+      <label><input type="radio" name="note" value="3"> 3</label>
+      <label><input type="radio" name="note" value="4"> 4</label>
+      <label><input type="radio" name="note" value="5"> 5</label>
+    </fieldset>
+    <label for="commentaire-avis">Un commentaire, une difficulté, une idée ?</label>
+    <textarea id="commentaire-avis" rows="4" maxlength="4000"></textarea>
+    <div class="actions-dialogue">
+      <button type="button" class="bouton discret" value="annuler" id="annuler-avis">Annuler</button>
+      <button type="submit" class="bouton" value="envoyer">Envoyer</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="/langue.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

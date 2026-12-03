@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "curseur"
+version = "0.2.0"
+description = "Pricing dynamique pour e-commerçants : prix concurrents, demande, promotions, alertes et rapports, dans une app web locale."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []
+authors = [{ name = "Hortense Duperray" }]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+curseur = "curseur.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+curseur = ["web/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "src"]
+addopts = "--doctest-modules"
