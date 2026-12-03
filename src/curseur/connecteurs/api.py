@@ -61,7 +61,9 @@ def _secrets(texte: str) -> str:
 
 
 def lire_chemin(donnees: Any, chemin: str) -> Any:
-    """>>> lire_chemin({"a": [{"b": 3}]}, "a.0.b")
+    """Lit une valeur dans un JSON imbriqué, par un chemin pointé.
+
+    >>> lire_chemin({"a": [{"b": 3}]}, "a.0.b")
     3
     """
     for morceau in chemin.split("."):
